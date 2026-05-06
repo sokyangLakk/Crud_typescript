@@ -1,14 +1,13 @@
 import { Router } from 'express';
 import { UserController } from '../controllers/UserController';
 
-// 6. import/export module
-const router = Router();
-const userController = new UserController();
 
-router.get('/', userController.getAll);
-router.get('/:id', userController.getById);
-router.post('/', userController.create);
-router.put('/:id', userController.update);
-router.delete('/:id', userController.delete);
+const router = Router();
+
+router.get('/', UserController.getAll);
+router.get('/:id', UserController.getById);
+router.post('/', UserController.create);
+router.put('/:id', UserController.update);
+router.delete('/:id', UserController.delete);
 
 export default router;

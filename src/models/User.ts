@@ -7,11 +7,11 @@ export interface User {
   email: string;
 }
 
-// 2. class
+
 export class UserModel {
-  // 3. static method in model
+
   public static async getAllUsers(): Promise<User[]> {
-    // 7. async/await
+
     const [rows] = await pool.query<RowDataPacket[]>('SELECT * FROM users');
     return rows as User[];
   }
@@ -23,7 +23,7 @@ export class UserModel {
   }
 
   public static async createUser(user: User): Promise<number> {
-    // 5. destructuring object
+
     const { name, email } = user;
     const [result] = await pool.query<ResultSetHeader>(
       'INSERT INTO users (name, email) VALUES (?, ?)',
